@@ -6,6 +6,7 @@ A Claude skill for integrating WhatsApp Business messaging into NestJS backends 
 
 | Editor | Setup |
 |--------|-------|
+| **Google Antigravity** | ✅ Native skill loading (`.agent/skills/` or `~/.gemini/antigravity-cli/skills/`) |
 | Claude Code | ✅ Native skill loading |
 | Cursor | ✅ Via `.cursor/rules/` |
 | Windsurf | ✅ Via `.windsurf/rules/` |

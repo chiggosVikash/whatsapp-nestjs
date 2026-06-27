@@ -14,6 +14,66 @@ Then follow the editor-specific steps below.
 
 ---
 
+## Google Antigravity
+
+Antigravity is Google's agent-first IDE. It natively supports the `SKILL.md` format — no conversion needed. Skills can be installed at two scopes:
+
+### Option A — Project scope (this project only)
+
+```bash
+mkdir -p <your-project-root>/.agent/skills
+cp -r whatsapp-nestjs <your-project-root>/.agent/skills/
+```
+
+### Option B — Global scope (all projects)
+
+```bash
+mkdir -p ~/.gemini/antigravity-cli/skills
+cp -r whatsapp-nestjs ~/.gemini/antigravity-cli/skills/
+```
+
+### Option C — Via `npx skills` (Vercel Labs CLI)
+
+`npx skills` is a package manager for agent skills that works with Antigravity, Claude Code, Cursor, and others.
+
+```bash
+# Install the npx skills CLI globally
+npm install -g skills-cli
+
+# Install directly from the GitHub repo
+npx skills install https://github.com/chiggosVikash/whatsapp-nestjs
+```
+
+> **Note:** `npx skills` installs into `~/.agents/skills/`. The **Antigravity GUI** picks this up automatically, but the **Antigravity CLI** (`agy`) does not. For the CLI, copy manually to `~/.gemini/antigravity-cli/skills/` after running `npx skills install`.
+
+### Verify installation
+
+Open a conversation in Antigravity and ask:
+
+```
+What skills do you have available?
+```
+
+It should list `whatsapp-nestjs`. Then trigger it naturally:
+
+```
+Add WhatsApp OTP messaging to my NestJS backend
+```
+
+Antigravity will load `SKILL.md` and begin implementing the `WhatsappModule`.
+
+### AGENTS.md integration (optional)
+
+If your project has an `AGENTS.md` file (Antigravity's equivalent of `CLAUDE.md`), add a pointer to the skill:
+
+```markdown
+## Available Skills
+
+- **whatsapp-nestjs** — Use when integrating WhatsApp via ParivartanX. Skill located at `.agent/skills/whatsapp-nestjs/`.
+```
+
+---
+
 ## Claude Code (Anthropic CLI)
 
 Claude Code reads skills from a `.claude/skills/` directory in your project root or home directory.
